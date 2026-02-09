@@ -201,22 +201,6 @@ const getActiveAccounts = async () => {
   }
 };
 
-const isSuperAdmin = async (id) => {
-  try {
-    const [results] = await sequelize.query(
-      `SELECT r.name as roleName
-       FROM account a
-       INNER JOIN role r ON a.role_id = r.id
-       WHERE a.id = ?`,
-      { replacements: [id] }
-    );
-    return results[0]?.roleName === 'super-admin';
-  } catch (error) {
-    console.error('Error in isSuperAdmin:', error);
-    return false;
-  }
-};
-
 module.exports = {
   getAllAccounts,
   getAccountByID,
@@ -227,6 +211,5 @@ module.exports = {
   activateAccount,
   deactivateAccount,
   isAccountActive,
-  getActiveAccounts,
-  isSuperAdmin
+  getActiveAccounts
 };

@@ -81,12 +81,6 @@ const getActiveAccounts = async (req, res) => {
   res.send({ data: results });
 };
 
-const isSuperAdmin = async (req, res) => {
-  const { id } = req.params;
-  const result = await accountRepository.isSuperAdmin(id);
-  res.send({ superAdmin: result });
-};
-
 module.exports = {
   getAllAccounts,
   getAccountByID,
@@ -97,6 +91,5 @@ module.exports = {
   activateAccount,
   deactivateAccount,
   isAccountActive,
-  getActiveAccounts,
-  isSuperAdmin
+  getActiveAccounts
 };
